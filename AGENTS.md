@@ -6,7 +6,7 @@
 
 - **What it is**: SecureShare, end-to-end encrypted file sharing over the local network (AES-256 and RSA), desktop interface.
 - **Category**: Personnel; public repository: nothing private may be written in it (no secret, no private matter).
-- **Stack**: Python 3.11+, PyQt6, cryptography.
+- **Stack**: Python 3.11.4+ (needed for `tarfile` extraction filters), PyQt6, cryptography.
 - **Install, run, test**:
   - `python -m venv .venv`, `.venv\Scripts\activate`, `pip install -r requirements.txt`, `python main.py`.
   - Runtime files are never committed (`.gitignore`): `users.json`, `logs.json`, `device_names.json`, `keys/*.pem`, `shared_files/*`; `users.json.example` shows the format.

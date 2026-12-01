@@ -629,7 +629,8 @@ class SecureShareApp(QWidget):
                 f.write(data)
             os.makedirs(out_dir, exist_ok=True)
             with tarfile.open(temp_tar, "r") as tar:
-                tar.extractall(path=out_dir)
+                # "data" refuses absolute paths, "..", links outside out_dir and device files (tar slip).
+                tar.extractall(path=out_dir, filter="data")
             os.remove(temp_tar)
 
             self._progress(100)

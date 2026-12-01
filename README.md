@@ -68,7 +68,7 @@ python main.py
 ```
 
 ### Requirements
-- Python 3.11+
+- Python 3.11.4+ (safe extraction of received folders: `tarfile` filters)
 - Windows / Linux / macOS
 
 ---

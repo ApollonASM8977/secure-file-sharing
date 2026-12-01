@@ -6,6 +6,7 @@ import logging
 from concurrent.futures import ThreadPoolExecutor
 
 from flask import Flask, request, send_from_directory, jsonify
+from werkzeug.utils import secure_filename
 
 from config import FLASK_PORT, UPLOAD_FOLDER, KEYS_DIR
 
@@ -32,8 +33,11 @@ def upload_file():
     if not file or not file.filename:
         return jsonify({"error": "No file provided"}), 400
 
-    dest = KEYS_DIR if file.filename.endswith(".pem") else UPLOAD_FOLDER
-    save_path = os.path.join(dest, os.path.basename(file.filename))
+    name = secure_filename(file.filename)  # no path, no "..", no drive letter, no reserved Windows name
+    if not name:
+        return jsonify({"error": "Invalid file name"}), 400
+    dest = KEYS_DIR if name.endswith(".pem") else UPLOAD_FOLDER
+    save_path = os.path.join(dest, name)
     file.save(save_path)
     return jsonify({"message": f"Received: {file.filename}"}), 200
 
